@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/utils/sorting_metrics.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../models/settings.dart';
 import '../utils/coingecko_api.dart';
 import '../utils/favorites.dart';
 
@@ -24,10 +26,15 @@ class CoinListingController {
   Color refreshButtonColor = Colors.grey.shade800;
   bool isLoaded = false;
   bool showFavoredCoins = false;
+  BuildContext? context;
 
-  CoinListingController({required this.apiService}) {
+  CoinListingController({required this.apiService, this.context}) {
     if (!isCoinDataLoaded) {
-      coinData = apiService.getCoins(currency: 'usd');
+      context == null
+          ? coinData = apiService.getCoins(currency: 'usd')
+          : coinData = apiService.getCoins(
+              currency:
+                  Provider.of<Settings>(context!, listen: false).currency);
       lastRefreshTime = DateTime.now();
       refreshWaitTime = 60;
       isCoinDataLoaded = true;
@@ -107,7 +114,7 @@ class CoinListingController {
       }
 
       if (compareA == null || compareB == null) {
-        compareA ??= 0; // Set to zero if null
+        compareA ??= 0;
         compareB ??= 0;
       }
       return ascending

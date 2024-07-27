@@ -1,10 +1,12 @@
 import 'package:crypto_buddy/models/portfolio.dart';
 import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/views/accent_colors_page.dart';
+import 'package:crypto_buddy/views/currency_setting_page.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../widgets/currency_list.dart';
 import '../widgets/gradient_app_bar.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -159,6 +161,47 @@ class _SettingsPageState extends State<SettingsPage> {
                           Text('Reset Portfolio',
                               style: TextStyle(
                                   fontSize: 16, color: theme.primaryColor)),
+                        ],
+                      )),
+                ),
+              ),
+              Padding(
+                padding:
+                const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                child: InkWell(
+                  hoverColor: highlight.withOpacity(.2),
+                  focusColor: highlight.withOpacity(.3),
+                  highlightColor: highlight.withOpacity(.5),
+                  borderRadius: BorderRadius.circular(20),
+                  enableFeedback: true,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const SetCurrency()),
+                    );
+                  },
+                  child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 25, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: theme.cardColor.withOpacity(.6),
+                        border: Border.all(
+                            color: highlight.withOpacity(
+                                .42)), // color: Colors.grey.shade400
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Currency',
+                              style: TextStyle(
+                                  fontSize: 16, color: theme.primaryColor)),
+                          Text(settings.currency.toUpperCase(),
+                              style: TextStyle(
+                                  color: theme.primaryColor,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400))
                         ],
                       )),
                 ),

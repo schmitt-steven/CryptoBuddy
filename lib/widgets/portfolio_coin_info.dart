@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/portfolio.dart';
+import '../models/settings.dart';
 import '../views/manage_holdings_page.dart';
 
 class PortfolioCoinInfo extends StatelessWidget {
@@ -17,6 +18,7 @@ class PortfolioCoinInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
+    String currencyUnit = Provider.of<Settings>(context).currencyUnit;
     Color primary = theme.primaryColor;
     Color highlight = theme.highlightColor;
 
@@ -93,7 +95,7 @@ class PortfolioCoinInfo extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        '\$${Formatter.formatNumber(asset.totalValue)}',
+                        '$currencyUnit${Formatter.formatNumber(asset.totalValue)}',
                         style: TextStyle(
                             color: primary, fontWeight: FontWeight.bold),
                       ),

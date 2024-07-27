@@ -2,6 +2,7 @@ import 'package:coingecko_api/data/market.dart';
 import 'package:coingecko_api/data/market_chart_data.dart';
 import 'package:crypto_buddy/models/crypto_asset.dart';
 import 'package:crypto_buddy/models/portfolio.dart';
+import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/utils/coingecko_api.dart';
 import 'package:crypto_buddy/utils/favorites.dart';
 import 'package:crypto_buddy/widgets/coin_statistics.dart';
@@ -26,8 +27,7 @@ class CoinInfoPage extends StatefulWidget {
 }
 
 class _CoinInfoPageState extends State<CoinInfoPage> {
-  final CoinListingController controller =
-      CoinListingController(apiService: CoingeckoApiService());
+  late final CoinListingController controller;
   Market get coin => widget.coin;
   late Future<Map<String, List<MarketChartData>>> _sparkLineData;
   late Map<String, List<MarketChartData>> chartData;
@@ -38,10 +38,14 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
   @override
   void initState() {
     super.initState();
-    _sparkLineData =
-        controller.apiService.getLastWeekToLastDayData(coinId: coin.id);
+    controller = CoinListingController(apiService: CoingeckoApiService(), context: context);
+    _sparkLineData = controller.apiService.getLastWeekToLastDayData(coinId: coin.id);
     activePriceChange = coin.priceChangePercentage7dInCurrency ?? 0;
     _checkIfFavorite();
+  }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
   }
 
   void getChartData(String chartRange) async {
@@ -92,6 +96,7 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
     final portfolio = Provider.of<Portfolio>(context, listen: true);
     CryptoAsset? asset = Provider.of<Portfolio>(context).getAsset(coin);
     final theme = Theme.of(context);
+    final String currencyUnit = Provider.of<Settings>(context).currencyUnit;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
@@ -147,7 +152,7 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
                       color: theme.primaryColor,
                       fontWeight: FontWeight.w700,
                       fontSize: 25),
-                  '\$${Formatter.formatNumber(coin.currentPrice)}'),
+                  '$currencyUnit${Formatter.formatNumber(coin.currentPrice)}'),
             ),
             Padding(
               padding: const EdgeInsets.only(left: 22, bottom: 10),
@@ -290,7 +295,7 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
             Padding(
               padding: const EdgeInsets.only(left: 22.0, top: 6),
               child: Text(
-                '\$${Formatter.formatNumber(portfolio.getAsset(coin)?.totalValue ?? 0.0)}',
+                '$currencyUnit${Formatter.formatNumber(portfolio.getAsset(coin)?.totalValue ?? 0.0)}',
                 style: TextStyle(
                     color: theme.primaryColor,
                     fontSize: 20,

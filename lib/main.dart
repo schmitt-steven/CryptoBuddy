@@ -1,3 +1,4 @@
+import 'package:coingecko_api/data/exchange_rate.dart';
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/utils/theme_data.dart';
 import 'package:crypto_buddy/views/coin_listing_page.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
                   isDarkModeOn: prefs.getBool('isDarkModeOn') ?? false,
                   accentColor: prefs.getString('accentColor') ?? 'Blue',
                   currency: prefs.getString('currency') ?? 'usd',
+                  currencyUnit: prefs.getString('currencyUnit') ?? '\$',
                 )),
         ChangeNotifierProvider(
           create: (context) => CoinDataProvider(),
@@ -59,10 +61,18 @@ class CryptoBuddy extends StatelessWidget {
 
 class CoinDataProvider extends ChangeNotifier {
   List<Market> _coinData = [];
+  Map<String, ExchangeRate>? _exchangeRates;
 
   List<Market> get coinData => _coinData;
+  Map<String, ExchangeRate>? get exchangeRates => _exchangeRates;
+
   set coinData(List<Market> newData) {
     _coinData = newData;
+    notifyListeners();
+  }
+
+  set exchangeRates(Map<String, ExchangeRate>? newRates) {
+    _exchangeRates = newRates;
     notifyListeners();
   }
 }

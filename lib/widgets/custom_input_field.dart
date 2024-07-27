@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
+import '../models/settings.dart';
 import '../utils/format_number.dart';
 
 class CustomInputField extends StatefulWidget {
@@ -103,7 +104,7 @@ class CustomInputFieldState extends State<CustomInputField> {
           builder: (BuildContext context) {
             return PopupMessage(
               message:
-                  'Your surpassed the maximum amount, which is \$${Formatter.formatNumber(maxDollarAmount)}!\n The number was set to the maximum amount.',
+                  'Your surpassed the maximum amount, which is ${Provider.of<Settings>(context).currencyUnit}${Formatter.formatNumber(maxDollarAmount)}!\n The number was set to the maximum amount.',
             );
           });
     }

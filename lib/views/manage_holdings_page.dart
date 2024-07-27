@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/crypto_asset.dart';
+import '../models/settings.dart';
 import '../utils/format_number.dart';
 import '../widgets/custom_input_field.dart';
 import '../widgets/gradient_app_bar.dart';
@@ -119,7 +120,7 @@ class ManageHoldingsPageState extends State<ManageHoldingsPage> {
       context: context,
       builder: (context) => PopupMessage(
           message:
-              '${isAdding ? "Added" : "Removed"} ${Formatter.formatNumber(coinAmount)} ${widget.asset.coin.symbol.toUpperCase()} worth \$${Formatter.formatNumber(dollarAmount)} ${isAdding ? "to" : "from"} your portfolio.'),
+              '${isAdding ? "Added" : "Removed"} ${Formatter.formatNumber(coinAmount)} ${widget.asset.coin.symbol.toUpperCase()} worth ${Provider.of<Settings>(context).currencyUnit}${Formatter.formatNumber(dollarAmount)} ${isAdding ? "to" : "from"} your portfolio.'),
     );
   }
 
@@ -147,6 +148,7 @@ class ManageHoldingsPageState extends State<ManageHoldingsPage> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
+    String currencyUnit = Provider.of<Settings>(context).currencyUnit;
 
     return Scaffold(
       appBar: PreferredSize(
@@ -204,7 +206,7 @@ class ManageHoldingsPageState extends State<ManageHoldingsPage> {
                     ),
                     const SizedBox(height: 21),
                     Text(
-                      '\$${Formatter.formatNumber(getDollarAmount())}',
+                      '$currencyUnit${Formatter.formatNumber(getDollarAmount())}',
                       style: TextStyle(fontSize: 44, color: theme.primaryColor),
                     ),
                     Text(
@@ -217,7 +219,7 @@ class ManageHoldingsPageState extends State<ManageHoldingsPage> {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Text(
-                        'New ${widget.asset.coin.symbol.toUpperCase()} Balance    \$${Formatter.formatNumber(getNewDollarAmount())}',
+                        'New ${widget.asset.coin.symbol.toUpperCase()} Balance    $currencyUnit${Formatter.formatNumber(getNewDollarAmount())}',
                         style:
                             TextStyle(fontSize: 18, color: theme.primaryColor),
                       ),

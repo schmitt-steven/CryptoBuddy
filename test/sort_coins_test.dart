@@ -1,5 +1,6 @@
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/controllers/coin_listing_controller.dart';
+import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/utils/sorting_metrics.dart';
 import 'package:flutter_test/flutter_test.dart';
 

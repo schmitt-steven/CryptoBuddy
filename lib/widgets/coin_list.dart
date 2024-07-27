@@ -3,6 +3,9 @@ import 'package:crypto_buddy/controllers/coin_listing_controller.dart';
 import 'package:crypto_buddy/utils/format_number.dart';
 import 'package:crypto_buddy/utils/sorting_metrics.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../models/settings.dart';
 
 class CoinList extends StatelessWidget {
   final List<Market> coinData;
@@ -21,6 +24,7 @@ class CoinList extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Market> filteredCoins = controller.filterCoins(coinData);
     ThemeData theme = Theme.of(context);
+    String currencyUnit = Provider.of<Settings>(context).currencyUnit;
     Color primary = theme.primaryColor;
     Color highlight = theme.highlightColor;
 
@@ -49,8 +53,7 @@ class CoinList extends StatelessWidget {
             priceChange = coin.priceChangePercentage1yInCurrency;
             break;
           default:
-            throw Exception("Yikes, $priceChangeInterval is not a valid price"
-                "change interval!");
+            throw Exception("Yikes, $priceChangeInterval is not a valid interval!");
         }
 
         return Stack(
@@ -134,7 +137,7 @@ class CoinList extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '\$${Formatter.formatNumber(coin.currentPrice)}',
+                            '$currencyUnit${Formatter.formatNumber(coin.currentPrice)}',
                             style: TextStyle(
                                 color: primary, fontWeight: FontWeight.bold),
                           ),

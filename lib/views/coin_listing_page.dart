@@ -6,6 +6,7 @@ import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/coin_listing_controller.dart';
+import '../models/settings.dart';
 import '../utils/coingecko_api.dart';
 import '../widgets/coin_list.dart';
 import '../widgets/popup_message.dart';
@@ -24,12 +25,12 @@ class _CoinListingPageState extends State<CoinListingPage> {
   @override
   void initState() {
     super.initState();
-    controller = CoinListingController(apiService: CoingeckoApiService());
     initializeData();
   }
 
   void initializeData() async {
     try {
+      controller = CoinListingController(apiService: CoingeckoApiService(), context: context);
       List<Market> coinData = await controller.coinData;
       if (mounted) {
         Provider.of<CoinDataProvider>(context, listen: false).coinData =

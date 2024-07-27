@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/portfolio.dart';
+import '../models/settings.dart';
 import '../utils/format_number.dart';
 import '../widgets/gradient_app_bar.dart';
 import '../widgets/portfolio_coin_info.dart';
@@ -20,6 +21,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final portfolio = Provider.of<Portfolio>(context);
+    final String currencyUnit = Provider.of<Settings>(context).currencyUnit;
     final coins = Provider.of<CoinDataProvider>(context).coinData;
     portfolio.buildPortfolio(coins);
     double availableHeight = MediaQuery.of(context).size.height * 0.35;
@@ -52,22 +54,22 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   children: <Widget>[
                     _buildInfoBox(
                         'Current Balance',
-                        '\$${Formatter.formatNumber(portfolio.currentValue)}',
+                        '$currencyUnit${Formatter.formatNumber(portfolio.currentValue)}',
                         Alignment.topLeft,
                         Alignment.bottomRight),
                     _buildInfoBox(
                         'Investment',
-                        '\$${Formatter.formatNumber(portfolio.investment)}',
+                        '$currencyUnit${Formatter.formatNumber(portfolio.investment)}',
                         Alignment.topRight,
                         Alignment.bottomLeft),
                     _buildInfoBox(
                         'Sales',
-                        '\$${Formatter.formatNumber(portfolio.sales)}',
+                        '$currencyUnit${Formatter.formatNumber(portfolio.sales)}',
                         Alignment.bottomLeft,
                         Alignment.topRight),
                     _buildInfoBox(
                         'Profit / Loss',
-                        '\$${Formatter.formatNumber(portfolio.profitLoss)}',
+                        '$currencyUnit${Formatter.formatNumber(portfolio.profitLoss)}',
                         Alignment.bottomRight,
                         Alignment.topLeft),
                   ],

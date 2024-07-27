@@ -1,4 +1,5 @@
 import 'package:crypto_buddy/controllers/coin_listing_controller.dart';
+import 'package:crypto_buddy/models/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'mock_api_service.dart';

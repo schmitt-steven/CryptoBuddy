@@ -1,7 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
+import '../models/settings.dart';
 import '../utils/format_number.dart';
 
 class SparkLineChart extends StatefulWidget {
@@ -28,6 +30,7 @@ class _SparkLineChartState extends State<SparkLineChart> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    String currencyUnit = Provider.of<Settings>(context).currencyUnit;
     final minX = spots.first.x;
     final maxX = spots.last.x;
     final minY = getMinValue(spots)!.y;
@@ -77,9 +80,9 @@ class _SparkLineChartState extends State<SparkLineChart> {
               getTitlesWidget: (double value, TitleMeta meta) {
                 String text;
                 if (value == minY) {
-                  text = '${minY.toStringAsFixed(2)} €';
+                  text = minY.toStringAsFixed(2);
                 } else if (value == maxY) {
-                  text = '${maxY.toStringAsFixed(2)} €';
+                  text = maxY.toStringAsFixed(2);
                 } else {
                   text = '';
                 }
@@ -129,8 +132,7 @@ class _SparkLineChartState extends State<SparkLineChart> {
             show: false, border: Border.all(color: Colors.grey.shade200)),
         lineTouchData: LineTouchData(
           touchTooltipData: LineTouchTooltipData(
-            tooltipBgColor: theme.cardColor,
-            tooltipRoundedRadius: 8,
+            getTooltipColor: (LineBarSpot touchedSpot) => theme.cardColor,            tooltipRoundedRadius: 8,
             tooltipBorder: BorderSide(color: theme.highlightColor),
             fitInsideHorizontally: true,
             fitInsideVertically: false,
@@ -140,7 +142,7 @@ class _SparkLineChartState extends State<SparkLineChart> {
                     DateTime.fromMillisecondsSinceEpoch(touchedSpot.x.toInt());
                 final formattedDate = DateFormat.yMd().format(dateTime);
                 return LineTooltipItem(
-                  '$formattedDate\n\$${Formatter.formatNumber(touchedSpot.y.toStringAsFixed(2))}',
+                  '$formattedDate\n$currencyUnit${Formatter.formatNumber(touchedSpot.y.toStringAsFixed(2))}',
                   TextStyle(
                     color: theme.primaryColor,
                   ),
