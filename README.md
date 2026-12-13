@@ -20,11 +20,9 @@ It runs on Android and iOS.
 ### Installation
 
 - Install Flutter and Git
-- Clone the repo: ```git clone ...```
-- Fetch necessary dependencies inside the downloaded folder: ```flutter pub get```
-- Run the app: ```flutter run -d os```, where ```os``` &isin; {android, ios}\
-The UI is primarily designed for android. For android, use Android Studio and either connect a physical device or
-set up an emulator.
+- Clone the repo: ```git clone https://github.com/schmitt-steven/CryptoBuddy.git```
+- Fetch dependencies inside the downloaded folder: ```flutter pub get```
+- To run the app, you can use: ```flutter run -d os```, where ```os``` &isin; {android, ios}\
 
 ---
 
@@ -35,6 +33,7 @@ set up an emulator.
 - Coin search, favorites, sorting options, data refreshing
 - Detail page for each coin
 - Price development charts
+- Currency selection
 - Customizable UI (light/dark mode, accent colors)
 
 ---
@@ -45,7 +44,7 @@ set up an emulator.
 This app makes use of the free Demo(Beta) plan.<br>
 No API key required.
 
-Max Coins per API call: 200\
+Max Coins per API call: 250\
 Max API calls per month: 10.000\
 Max API calls per minute: 30\
 Data freshness: 60 seconds
