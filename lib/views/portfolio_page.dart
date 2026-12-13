@@ -54,22 +54,22 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   children: <Widget>[
                     _buildInfoBox(
                         'Current Balance',
-                        '$currencyUnit${Formatter.formatNumber(portfolio.currentValue)}',
+                        '$currencyUnit${Formatter.formatCurrency(portfolio.currentValue)}',
                         Alignment.topLeft,
                         Alignment.bottomRight),
                     _buildInfoBox(
                         'Investment',
-                        '$currencyUnit${Formatter.formatNumber(portfolio.investment)}',
+                        '$currencyUnit${Formatter.formatCurrency(portfolio.investment)}',
                         Alignment.topRight,
                         Alignment.bottomLeft),
                     _buildInfoBox(
                         'Sales',
-                        '$currencyUnit${Formatter.formatNumber(portfolio.sales)}',
+                        '$currencyUnit${Formatter.formatCurrency(portfolio.sales)}',
                         Alignment.bottomLeft,
                         Alignment.topRight),
                     _buildInfoBox(
                         'Profit / Loss',
-                        '$currencyUnit${Formatter.formatNumber(portfolio.profitLoss)}',
+                        '$currencyUnit${Formatter.formatCurrency(portfolio.profitLoss)}',
                         Alignment.bottomRight,
                         Alignment.topLeft),
                   ],

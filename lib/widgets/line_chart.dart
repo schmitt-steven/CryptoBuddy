@@ -143,7 +143,7 @@ class _SparkLineChartState extends State<SparkLineChart> {
                     DateTime.fromMillisecondsSinceEpoch(touchedSpot.x.toInt());
                 final formattedDate = DateFormat.yMd().format(dateTime);
                 return LineTooltipItem(
-                  '$formattedDate\n$currencyUnit${Formatter.formatNumber(touchedSpot.y.toStringAsFixed(2))}',
+                  '$formattedDate\n$currencyUnit${Formatter.formatNumber(touchedSpot.y)}',
                   TextStyle(
                     color: theme.primaryColor,
                   ),
