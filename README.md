@@ -21,8 +21,9 @@ It runs on Android and iOS.
 
 - Install Flutter and Git
 - Clone the repo: ```git clone https://github.com/schmitt-steven/CryptoBuddy.git```
-- Fetch dependencies inside the downloaded folder: ```flutter pub get```
-- To run the app, you can use: ```flutter run -d os```, where ```os``` &isin; {android, ios}\
+- Go to the project folder: ```cd CryptoBuddy```
+- Fetch dependencies: ```flutter pub get```
+- To run the app, you can use: ```flutter run -d os```, where ```os``` &isin; {android, ios}
 
 ---
 
