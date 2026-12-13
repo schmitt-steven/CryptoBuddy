@@ -29,6 +29,7 @@ class CoinList extends StatelessWidget {
     Color highlight = theme.highlightColor;
 
     return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 40), // room for CoinGecko chip
       itemCount: filteredCoins.length,
       itemBuilder: (BuildContext context, int index) {
         var coin = filteredCoins[index];
@@ -84,54 +85,67 @@ class CoinList extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Left Section with Image, Name and Symbol
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 34,
-                            height: 34,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(18.0),
-                              child: Image.network(
-                                coin.image ??
-                                    'https://purepng.com/public/uploads/large/purepng.com-gold-coingoldatomic-number-79chemical-elementgroup-11-elementaurumgold-dustprecious-metalgold-coins-1701528977728s2dcq.png',
-                                loadingBuilder: (BuildContext context,
-                                    Widget child,
-                                    ImageChunkEvent? loadingProgress) {
-                                  if (loadingProgress == null) {
-                                    return child;
-                                  } else {
-                                    return Center(
-                                      child: CircularProgressIndicator(
-                                        color: highlight,
-                                      ),
-                                    );
-                                  }
-                                },
+                      // Left Section with Image, Name and Symbol.
+                      Expanded(
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 34,
+                              height: 34,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(18.0),
+                                child: Image.network(
+                                  coin.image ??
+                                      'https://purepng.com/public/uploads/large/purepng.com-gold-coingoldatomic-number-79chemical-elementgroup-11-elementaurumgold-dustprecious-metalgold-coins-1701528977728s2dcq.png',
+                                  loadingBuilder: (BuildContext context,
+                                      Widget child,
+                                      ImageChunkEvent? loadingProgress) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    } else {
+                                      return Center(
+                                        child: CircularProgressIndicator(
+                                          color: highlight,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  // Fallback when offline or the logo can't load
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Icon(Icons.monetization_on,
+                                          color: highlight, size: 34),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 13),
-                          // Coin Name and Symbol
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                coin.name,
-                                style: TextStyle(
-                                    color: primary,
-                                    fontWeight: FontWeight.bold),
+                            const SizedBox(width: 13),
+                            // Coin Name and Symbol
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    coin.name,
+                                    maxLines: 2,
+                                    softWrap: true,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                        color: primary,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  Text(
+                                    coin.symbol.toUpperCase(),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: primary),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                coin.symbol.toUpperCase(),
-                                style: TextStyle(color: primary),
-                              ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 12),
 
                       // Right Section with Price and Price Change
                       Column(

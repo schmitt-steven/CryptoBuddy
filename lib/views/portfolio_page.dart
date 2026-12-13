@@ -83,6 +83,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     color: theme.primaryColor),
               ),
             ),
+            if (portfolio.assets.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(left: 29.0, right: 20, top: 4),
+                child: Text(
+                  'Nothing to show, you do not have any assets yet.\n\n'
+                  'CryptoBuddy allows you to build a portfolio without using real money, so you can simulate buying/selling, and check whether your decisions would generate a profit or loss.',
+                  style: TextStyle(color: theme.hintColor),
+                ),
+              ),
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

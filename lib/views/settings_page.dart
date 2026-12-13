@@ -2,6 +2,7 @@ import 'package:crypto_buddy/models/portfolio.dart';
 import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/views/accent_colors_page.dart';
 import 'package:crypto_buddy/views/currency_setting_page.dart';
+import 'package:crypto_buddy/widgets/coingecko_chip.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -205,6 +206,26 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
             ],
+          ),
+        ),
+        // CoinGecko attribution
+        GestureDetector(
+          onTap: CoinGeckoChip.openWebsite,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: Column(
+              children: [
+                const Text('Market data provided by',
+                    style: TextStyle(fontSize: 12, color: Colors.grey)),
+                const SizedBox(height: 8),
+                Image.asset(
+                  theme.brightness == Brightness.dark
+                      ? 'img/coingecko_api_logo_white.png'
+                      : 'img/coingecko_api_logo.png',
+                  height: 26,
+                ),
+              ],
+            ),
           ),
         ),
       ]),

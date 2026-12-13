@@ -6,6 +6,7 @@ import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/utils/coingecko_api.dart';
 import 'package:crypto_buddy/utils/favorites.dart';
 import 'package:crypto_buddy/widgets/coin_statistics.dart';
+import 'package:crypto_buddy/widgets/coingecko_chip.dart';
 import 'package:crypto_buddy/widgets/line_chart.dart';
 import 'package:crypto_buddy/widgets/sorting_button.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -362,9 +363,24 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
                   'Statistics'),
             ),
             CoinStatistics(coin: coin),
-            const SizedBox(
-              height: 33,
-            )
+            Padding(
+              padding: const EdgeInsets.only(left: 22, top: 6, bottom: 33),
+              child: GestureDetector(
+                onTap: CoinGeckoChip.openWebsite,
+                child: const Text.rich(
+                  TextSpan(
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                    children: [
+                      TextSpan(text: 'Market data provided by '),
+                      TextSpan(
+                        text: 'CoinGecko',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),

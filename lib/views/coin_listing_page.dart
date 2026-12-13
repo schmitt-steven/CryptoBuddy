@@ -9,6 +9,7 @@ import '../controllers/coin_listing_controller.dart';
 import '../models/settings.dart';
 import '../utils/coingecko_api.dart';
 import '../widgets/coin_list.dart';
+import '../widgets/coingecko_chip.dart';
 import '../widgets/popup_message.dart';
 import 'coin_info_page.dart';
 
@@ -90,8 +91,9 @@ class _CoinListingPageState extends State<CoinListingPage> {
           child: AppBar(
             backgroundColor: Colors.white.withValues(alpha: 0.001),
             surfaceTintColor: Colors.transparent,
+            titleSpacing: 0,
             title: Padding(
-              padding: const EdgeInsets.only(top: 1.0),
+              padding: const EdgeInsets.only(top: 1.0, left: 16, right: 6),
               child: Row(
                 children: [
                   Flexible(
@@ -149,6 +151,8 @@ class _CoinListingPageState extends State<CoinListingPage> {
               Padding(
                 padding: const EdgeInsets.only(top: 3.5),
                 child: IconButton(
+                  visualDensity: const VisualDensity(horizontal: -4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   color: controller.isSortingBarVisible
                       ? theme.highlightColor
                       : theme.primaryColor,
@@ -166,6 +170,8 @@ class _CoinListingPageState extends State<CoinListingPage> {
               Padding(
                 padding: const EdgeInsets.only(top: 3.5),
                 child: IconButton(
+                  visualDensity: const VisualDensity(horizontal: -4),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   icon: Icon(
                     controller.showFavoredCoins
                         ? LineIcons.starAlt
@@ -185,6 +191,8 @@ class _CoinListingPageState extends State<CoinListingPage> {
               Padding(
                 padding: const EdgeInsets.only(top: 3.5, right: 15),
                 child: IconButton(
+                  visualDensity: const VisualDensity(horizontal: -4),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   icon: Icon(
                     LineIcons.syncIcon,
                     color: theme.primaryColor,
@@ -247,11 +255,17 @@ class _CoinListingPageState extends State<CoinListingPage> {
                         'Yikes, something went wrong:\n ${snapshot.error}'),
                   );
                 } else {
-                  return CoinList(
-                    coinData: snapshot.data,
-                    priceChangeInterval: controller.priceChangeInterval,
-                    controller: controller,
-                    onCoinTap: navigateToCoinInfoPage,
+                  return Stack(
+                    children: [
+                      CoinList(
+                        coinData: snapshot.data,
+                        priceChangeInterval: controller.priceChangeInterval,
+                        controller: controller,
+                        onCoinTap: navigateToCoinInfoPage,
+                      ),
+                      const Positioned(
+                          left: 12, bottom: 8, child: CoinGeckoChip()),
+                    ],
                   );
                 }
               },

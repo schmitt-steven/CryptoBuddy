@@ -43,51 +43,61 @@ class PortfolioCoinInfo extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Left Section: Image, Name, and Symbol
-              Row(
-                children: [
-                  SizedBox(
-                    width: 34,
-                    height: 34,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(18.0),
-                      child: Image.network(
-                        asset.coin.image ??
-                            'https://purepng.com/public/uploads/large/purepng.com-gold-coingoldatomic-number-79chemical-elementgroup-11-elementaurumgold-dustprecious-metalgold-coins-1701528977728s2dcq.png',
-                        loadingBuilder: (BuildContext context, Widget child,
-                            ImageChunkEvent? loadingProgress) {
-                          if (loadingProgress == null) {
-                            return child;
-                          } else {
-                            return Center(
-                              child: CircularProgressIndicator(
-                                color: highlight,
-                              ),
-                            );
-                          }
-                        },
+              // Left Section: Image, Name, and Symbol.
+              // Expanded so long names wrap instead of overflowing.
+              Expanded(
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(18.0),
+                        child: Image.network(
+                          asset.coin.image ??
+                              'https://purepng.com/public/uploads/large/purepng.com-gold-coingoldatomic-number-79chemical-elementgroup-11-elementaurumgold-dustprecious-metalgold-coins-1701528977728s2dcq.png',
+                          loadingBuilder: (BuildContext context, Widget child,
+                              ImageChunkEvent? loadingProgress) {
+                            if (loadingProgress == null) {
+                              return child;
+                            } else {
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  color: highlight,
+                                ),
+                              );
+                            }
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        asset.coin.name,
-                        style: TextStyle(
-                            color: primary, fontWeight: FontWeight.bold),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            asset.coin.name,
+                            maxLines: 2,
+                            softWrap: true,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: primary, fontWeight: FontWeight.bold),
+                          ),
+                          Text(
+                            asset.coin.symbol.toUpperCase(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: primary),
+                          ),
+                        ],
                       ),
-                      Text(
-                        asset.coin.symbol.toUpperCase(),
-                        style: TextStyle(color: primary),
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: 10),
               // Right Section: Holdings in USD and Amount of Coins
               Row(
                 children: [
