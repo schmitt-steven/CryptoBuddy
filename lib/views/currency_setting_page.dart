@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:crypto_buddy/models/settings.dart';
 import '../widgets/currency_list.dart';
 import '../widgets/gradient_app_bar.dart';

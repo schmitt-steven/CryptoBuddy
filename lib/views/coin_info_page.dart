@@ -9,7 +9,7 @@ import 'package:crypto_buddy/widgets/coin_statistics.dart';
 import 'package:crypto_buddy/widgets/line_chart.dart';
 import 'package:crypto_buddy/widgets/sorting_button.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -38,11 +38,14 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
   @override
   void initState() {
     super.initState();
-    controller = CoinListingController(apiService: CoingeckoApiService(), context: context);
-    _sparkLineData = controller.apiService.getLastWeekToLastDayData(coinId: coin.id);
+    controller = CoinListingController(
+        apiService: CoingeckoApiService(), context: context);
+    _sparkLineData =
+        controller.apiService.getLastWeekToLastDayData(coinId: coin.id);
     activePriceChange = coin.priceChangePercentage7dInCurrency ?? 0;
     _checkIfFavorite();
   }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -106,12 +109,12 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              theme.highlightColor.withOpacity(.3),
-              theme.highlightColor.withOpacity(.001),
+              theme.highlightColor.withValues(alpha: .3),
+              theme.highlightColor.withValues(alpha: .001),
             ],
           )),
           child: AppBar(
-              backgroundColor: Colors.white.withOpacity(0.001),
+              backgroundColor: Colors.white.withValues(alpha: 0.001),
               surfaceTintColor: Colors.transparent,
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

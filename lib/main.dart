@@ -4,7 +4,7 @@ import 'package:crypto_buddy/utils/theme_data.dart';
 import 'package:crypto_buddy/views/coin_listing_page.dart';
 import 'package:crypto_buddy/views/portfolio_page.dart';
 import 'package:crypto_buddy/views/settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
@@ -55,6 +55,10 @@ class CryptoBuddy extends StatelessWidget {
       themeMode: settings.isDarkModeOn ? ThemeMode.dark : ThemeMode.light,
       home: const PageSwitcher(),
       debugShowCheckedModeBanner: false,
+      // Pass theme to packages that still use flutter/material
+      // (google_nav_bar, fl_chart and google_fonts)
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
     );
   }
 }
@@ -116,7 +120,7 @@ class _PageSwitcherState extends State<PageSwitcher> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: theme.highlightColor.withOpacity(.05),
+          color: theme.highlightColor.withValues(alpha: .05),
           // gradient: LinearGradient(
           //     end: Alignment.topCenter,
           //     colors: [theme.highlightColor, theme.scaffoldBackgroundColor],
@@ -126,7 +130,7 @@ class _PageSwitcherState extends State<PageSwitcher> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Divider(
-              color: theme.highlightColor.withOpacity(.8),
+              color: theme.highlightColor.withValues(alpha: .8),
               thickness: 1,
               height: 1,
             ),
@@ -142,11 +146,12 @@ class _PageSwitcherState extends State<PageSwitcher> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                 tabActiveBorder: Border.all(
-                    color: theme.highlightColor.withOpacity(.8), width: .75),
+                    color: theme.highlightColor.withValues(alpha: .8),
+                    width: .75),
                 tabBackgroundColor: Colors.transparent,
                 tabBackgroundGradient: LinearGradient(colors: [
-                  theme.highlightColor.withOpacity(.2),
-                  theme.highlightColor.withOpacity(.02),
+                  theme.highlightColor.withValues(alpha: .2),
+                  theme.highlightColor.withValues(alpha: .02),
                 ], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 tabs: const [
                   GButton(icon: LineIcons.barChartAlt, text: 'Market'),

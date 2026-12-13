@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static ThemeData lightTheme(Color accentColor) {
     return ThemeData(
       useMaterial3: true,
-      textTheme: GoogleFonts.nunitoTextTheme(),
+      fontFamily: GoogleFonts.nunito().fontFamily,
       brightness: Brightness.light,
       primaryColor: Colors.grey.shade800,
       highlightColor: accentColor,
@@ -18,7 +18,7 @@ class AppTheme {
   static ThemeData darkTheme(Color accentColor) {
     return ThemeData(
       useMaterial3: true,
-      textTheme: GoogleFonts.nunitoTextTheme(),
+      fontFamily: GoogleFonts.nunito().fontFamily,
       brightness: Brightness.dark,
       primaryColor: Colors.white,
       highlightColor: accentColor,

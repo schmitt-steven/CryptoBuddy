@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -47,7 +47,7 @@ class _SparkLineChartState extends State<SparkLineChart> {
             dotData: const FlDotData(show: false),
             gradient: LinearGradient(
               colors: [
-                theme.highlightColor.withOpacity(.7),
+                theme.highlightColor.withValues(alpha: .7),
                 theme.highlightColor,
               ],
               begin: Alignment.bottomCenter,
@@ -57,8 +57,8 @@ class _SparkLineChartState extends State<SparkLineChart> {
               show: true,
               gradient: LinearGradient(
                 colors: [
-                  theme.highlightColor.withOpacity(0.4),
-                  theme.highlightColor.withOpacity(0.01),
+                  theme.highlightColor.withValues(alpha: 0.4),
+                  theme.highlightColor.withValues(alpha: 0.01),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -132,7 +132,8 @@ class _SparkLineChartState extends State<SparkLineChart> {
             show: false, border: Border.all(color: Colors.grey.shade200)),
         lineTouchData: LineTouchData(
           touchTooltipData: LineTouchTooltipData(
-            getTooltipColor: (LineBarSpot touchedSpot) => theme.cardColor,            tooltipRoundedRadius: 8,
+            getTooltipColor: (LineBarSpot touchedSpot) => theme.cardColor,
+            tooltipBorderRadius: BorderRadius.circular(8),
             tooltipBorder: BorderSide(color: theme.highlightColor),
             fitInsideHorizontally: true,
             fitInsideVertically: false,
@@ -154,7 +155,8 @@ class _SparkLineChartState extends State<SparkLineChart> {
               (LineChartBarData barData, List<int> spotIndexes) {
             return spotIndexes.map((index) {
               return TouchedSpotIndicatorData(
-                FlLine(color: Colors.grey.withOpacity(.8), strokeWidth: 2),
+                FlLine(
+                    color: Colors.grey.withValues(alpha: .8), strokeWidth: 2),
                 const FlDotData(show: true),
               );
             }).toList();

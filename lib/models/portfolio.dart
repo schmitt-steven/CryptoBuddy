@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:coingecko_api/data/market.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../utils/format_number.dart';

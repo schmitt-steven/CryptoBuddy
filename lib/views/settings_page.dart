@@ -3,7 +3,7 @@ import 'package:crypto_buddy/models/settings.dart';
 import 'package:crypto_buddy/views/accent_colors_page.dart';
 import 'package:crypto_buddy/views/currency_setting_page.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../widgets/currency_list.dart';
@@ -55,10 +55,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       padding: const EdgeInsets.only(
                           left: 25, right: 23, top: 10, bottom: 10),
                       decoration: BoxDecoration(
-                        color: theme.cardColor.withOpacity(.6),
+                        color: theme.cardColor.withValues(alpha: .6),
                         border: Border.all(
-                            color: highlight.withOpacity(
-                                .42)), // color: Colors.grey.shade400
+                            color: highlight.withValues(
+                                alpha: .42)), // color: Colors.grey.shade400
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -72,8 +72,8 @@ class _SettingsPageState extends State<SettingsPage> {
                             height: 15,
                             child: Switch(
                                 inactiveTrackColor:
-                                    theme.highlightColor.withOpacity(.2),
-                                activeColor: highlight,
+                                    theme.highlightColor.withValues(alpha: .2),
+                                activeThumbColor: highlight,
                                 value: settings.isDarkModeOn,
                                 onChanged: (value) {
                                   settings.setDarkMode(value);
@@ -88,9 +88,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 child: InkWell(
-                  hoverColor: highlight.withOpacity(.2),
-                  focusColor: highlight.withOpacity(.3),
-                  highlightColor: highlight.withOpacity(.5),
+                  hoverColor: highlight.withValues(alpha: .2),
+                  focusColor: highlight.withValues(alpha: .3),
+                  highlightColor: highlight.withValues(alpha: .5),
                   borderRadius: BorderRadius.circular(20),
                   enableFeedback: true,
                   onTap: () {
@@ -104,10 +104,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 25, vertical: 10),
                       decoration: BoxDecoration(
-                        color: theme.cardColor.withOpacity(.6),
+                        color: theme.cardColor.withValues(alpha: .6),
                         border: Border.all(
-                            color: highlight.withOpacity(
-                                .42)), // color: Colors.grey.shade400
+                            color: highlight.withValues(
+                                alpha: .42)), // color: Colors.grey.shade400
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -129,9 +129,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 child: InkWell(
-                  hoverColor: highlight.withOpacity(.2),
-                  focusColor: highlight.withOpacity(.3),
-                  highlightColor: highlight.withOpacity(.5),
+                  hoverColor: highlight.withValues(alpha: .2),
+                  focusColor: highlight.withValues(alpha: .3),
+                  highlightColor: highlight.withValues(alpha: .5),
                   borderRadius: BorderRadius.circular(20),
                   enableFeedback: true,
                   onTap: () {
@@ -149,10 +149,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 25, vertical: 10),
                       decoration: BoxDecoration(
-                        color: theme.cardColor.withOpacity(.6),
+                        color: theme.cardColor.withValues(alpha: .6),
                         border: Border.all(
-                            color: highlight.withOpacity(
-                                .42)), // color: Colors.grey.shade400
+                            color: highlight.withValues(
+                                alpha: .42)), // color: Colors.grey.shade400
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -167,11 +167,11 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               Padding(
                 padding:
-                const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 child: InkWell(
-                  hoverColor: highlight.withOpacity(.2),
-                  focusColor: highlight.withOpacity(.3),
-                  highlightColor: highlight.withOpacity(.5),
+                  hoverColor: highlight.withValues(alpha: .2),
+                  focusColor: highlight.withValues(alpha: .3),
+                  highlightColor: highlight.withValues(alpha: .5),
                   borderRadius: BorderRadius.circular(20),
                   enableFeedback: true,
                   onTap: () {
@@ -185,10 +185,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 25, vertical: 10),
                       decoration: BoxDecoration(
-                        color: theme.cardColor.withOpacity(.6),
+                        color: theme.cardColor.withValues(alpha: .6),
                         border: Border.all(
-                            color: highlight.withOpacity(
-                                .42)), // color: Colors.grey.shade400
+                            color: highlight.withValues(
+                                alpha: .42)), // color: Colors.grey.shade400
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(

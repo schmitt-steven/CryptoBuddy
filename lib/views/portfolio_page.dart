@@ -1,5 +1,5 @@
 import 'package:crypto_buddy/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/portfolio.dart';
@@ -119,10 +119,11 @@ class _PortfolioPageState extends State<PortfolioPage> {
     return Container(
       decoration: BoxDecoration(
           color: theme.cardColor,
-          border: Border.all(color: theme.highlightColor.withOpacity(.42)),
+          border:
+              Border.all(color: theme.highlightColor.withValues(alpha: .42)),
           borderRadius: BorderRadius.circular(16),
           gradient: LinearGradient(colors: [
-            theme.highlightColor.withOpacity(.1),
+            theme.highlightColor.withValues(alpha: .1),
             Colors.transparent,
           ], begin: startAlignment, end: endAlignment)),
       child: Center(

@@ -1,7 +1,7 @@
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/main.dart';
 import 'package:crypto_buddy/models/portfolio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/crypto_asset.dart';
@@ -175,7 +175,7 @@ class ManageHoldingsPageState extends State<ManageHoldingsPage> {
                       color: theme.primaryColor,
                       selectedColor: theme.primaryColor,
                       selectedBorderColor: theme.highlightColor,
-                      fillColor: theme.highlightColor.withOpacity(.5),
+                      fillColor: theme.highlightColor.withValues(alpha: .5),
                       borderRadius: const BorderRadius.all(Radius.circular(20)),
                       borderWidth: 1.5,
                       isSelected: [isAdding, !isAdding],

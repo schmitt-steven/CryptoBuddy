@@ -1,5 +1,5 @@
 import 'package:crypto_buddy/widgets/sorting_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PopupMessage extends StatelessWidget {
   final String message;

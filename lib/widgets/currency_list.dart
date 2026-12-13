@@ -3,7 +3,7 @@ import 'package:coingecko_api/coingecko_result.dart';
 import 'package:coingecko_api/data/exchange_rate.dart';
 import 'package:coingecko_api/sections/exchange_rates_section.dart';
 import 'package:crypto_buddy/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/settings.dart';
@@ -64,8 +64,8 @@ class _CurrencyListState extends State<CurrencyList> {
                     const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
                 decoration: BoxDecoration(
                   color: theme.cardColor,
-                  border:
-                      Border.all(color: theme.highlightColor.withOpacity(.42)),
+                  border: Border.all(
+                      color: theme.highlightColor.withValues(alpha: .42)),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(

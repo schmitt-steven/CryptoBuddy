@@ -1,7 +1,7 @@
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/models/portfolio.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -129,7 +129,7 @@ class CustomInputFieldState extends State<CustomInputField> {
         margin: const EdgeInsets.all(5),
         decoration: BoxDecoration(
           color: isPressed
-              ? theme.highlightColor.withOpacity(0.5)
+              ? theme.highlightColor.withValues(alpha: 0.5)
               : theme.cardColor,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: theme.highlightColor),

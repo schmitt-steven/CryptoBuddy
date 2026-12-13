@@ -9,7 +9,7 @@ import 'package:crypto_buddy/views/portfolio_page.dart';
 import 'package:crypto_buddy/views/settings_page.dart';
 import 'package:crypto_buddy/widgets/custom_input_field.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GradientAppBar extends StatelessWidget {
   final String header;
@@ -13,8 +13,8 @@ class GradientAppBar extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            theme.highlightColor.withOpacity(.2),
-            theme.highlightColor.withOpacity(.0001),
+            theme.highlightColor.withValues(alpha: .2),
+            theme.highlightColor.withValues(alpha: .0001),
           ],
         )),
         child: AppBar(
@@ -23,7 +23,7 @@ class GradientAppBar extends StatelessWidget {
             header,
             style: TextStyle(color: theme.primaryColor),
           ),
-          backgroundColor: Colors.white.withOpacity(0.001),
+          backgroundColor: Colors.white.withValues(alpha: 0.001),
           surfaceTintColor: Colors.transparent,
         ));
   }

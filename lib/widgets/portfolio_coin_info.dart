@@ -1,7 +1,7 @@
 import 'package:crypto_buddy/models/crypto_asset.dart';
 import 'package:crypto_buddy/utils/format_number.dart';
 import 'package:crypto_buddy/widgets/sorting_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/portfolio.dart';
@@ -25,9 +25,9 @@ class PortfolioCoinInfo extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       child: InkWell(
-        hoverColor: highlight.withOpacity(.2),
-        focusColor: highlight.withOpacity(.8),
-        highlightColor: highlight.withOpacity(.5),
+        hoverColor: highlight.withValues(alpha: .2),
+        focusColor: highlight.withValues(alpha: .8),
+        highlightColor: highlight.withValues(alpha: .5),
         borderRadius: BorderRadius.circular(20),
         enableFeedback: true,
         onTap: onTap,
@@ -35,11 +35,11 @@ class PortfolioCoinInfo extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           decoration: BoxDecoration(
             gradient: LinearGradient(colors: [
-              theme.highlightColor.withOpacity(.07),
+              theme.highlightColor.withValues(alpha: .07),
               Colors.transparent,
             ], begin: Alignment.topLeft, end: Alignment.bottomRight),
-            color: theme.cardColor.withOpacity(.8),
-            border: Border.all(color: highlight.withOpacity(.42)),
+            color: theme.cardColor.withValues(alpha: .8),
+            border: Border.all(color: highlight.withValues(alpha: .42)),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(

@@ -1,7 +1,7 @@
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/main.dart';
 import 'package:crypto_buddy/widgets/sorting_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -30,7 +30,8 @@ class _CoinListingPageState extends State<CoinListingPage> {
 
   void initializeData() async {
     try {
-      controller = CoinListingController(apiService: CoingeckoApiService(), context: context);
+      controller = CoinListingController(
+          apiService: CoingeckoApiService(), context: context);
       List<Market> coinData = await controller.coinData;
       if (mounted) {
         Provider.of<CoinDataProvider>(context, listen: false).coinData =
@@ -62,12 +63,12 @@ class _CoinListingPageState extends State<CoinListingPage> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              theme.highlightColor.withOpacity(.25),
-              theme.highlightColor.withOpacity(.001),
+              theme.highlightColor.withValues(alpha: .25),
+              theme.highlightColor.withValues(alpha: .001),
             ],
           )),
           child: AppBar(
-            backgroundColor: Colors.white.withOpacity(0.001),
+            backgroundColor: Colors.white.withValues(alpha: 0.001),
             surfaceTintColor: Colors.transparent,
             title: Padding(
               padding: const EdgeInsets.only(top: 1.0),
@@ -88,7 +89,7 @@ class _CoinListingPageState extends State<CoinListingPage> {
                         cursorHeight: 22,
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: theme.cardColor.withOpacity(.6),
+                          fillColor: theme.cardColor.withValues(alpha: .6),
                           contentPadding:
                               const EdgeInsets.only(bottom: 11.5, left: 0),
                           border: OutlineInputBorder(
@@ -104,12 +105,14 @@ class _CoinListingPageState extends State<CoinListingPage> {
                           ),
                           disabledBorder: OutlineInputBorder(
                               borderSide: BorderSide(
-                                  color: theme.highlightColor.withOpacity(.5))),
+                                  color: theme.highlightColor
+                                      .withValues(alpha: .5))),
                           enabledBorder: OutlineInputBorder(
                             // Border Color when TextField is enabled but not focused
                             borderRadius: BorderRadius.circular(15),
                             borderSide: BorderSide(
-                                color: theme.highlightColor.withOpacity(.5)),
+                                color:
+                                    theme.highlightColor.withValues(alpha: .5)),
                           ),
                           prefixIcon: Icon(
                             LineIcons.search,

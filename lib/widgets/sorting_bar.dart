@@ -1,6 +1,6 @@
 import 'package:crypto_buddy/controllers/coin_listing_controller.dart';
 import 'package:crypto_buddy/widgets/sorting_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/sorting_metrics.dart';
 
@@ -34,7 +34,8 @@ class _SortingBarState extends State<SortingBar> {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: theme.highlightColor, //Colors.black.withOpacity(.2),
+                  color: theme
+                      .highlightColor, //Colors.black.withValues(alpha: .2),
                   spreadRadius: .3,
                   blurRadius: .3,
                   offset: const Offset(0, 1),

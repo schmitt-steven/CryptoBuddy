@@ -2,7 +2,7 @@ import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/controllers/coin_listing_controller.dart';
 import 'package:crypto_buddy/utils/format_number.dart';
 import 'package:crypto_buddy/utils/sorting_metrics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/settings.dart';
@@ -53,7 +53,8 @@ class CoinList extends StatelessWidget {
             priceChange = coin.priceChangePercentage1yInCurrency;
             break;
           default:
-            throw Exception("Yikes, $priceChangeInterval is not a valid interval!");
+            throw Exception(
+                "Yikes, $priceChangeInterval is not a valid interval!");
         }
 
         return Stack(
@@ -62,9 +63,9 @@ class CoinList extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               child: InkWell(
                 key: ValueKey(coin.id),
-                hoverColor: highlight.withOpacity(.2),
-                focusColor: highlight.withOpacity(.8),
-                highlightColor: highlight.withOpacity(.5),
+                hoverColor: highlight.withValues(alpha: .2),
+                focusColor: highlight.withValues(alpha: .8),
+                highlightColor: highlight.withValues(alpha: .5),
                 borderRadius: BorderRadius.circular(20),
                 enableFeedback: true,
                 onTap: () {
@@ -73,11 +74,11 @@ class CoinList extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(colors: [
-                      theme.highlightColor.withOpacity(.07),
+                      theme.highlightColor.withValues(alpha: .07),
                       Colors.transparent,
                     ], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                    color: theme.cardColor.withOpacity(.8),
-                    border: Border.all(color: highlight.withOpacity(.42)),
+                    color: theme.cardColor.withValues(alpha: .8),
+                    border: Border.all(color: highlight.withValues(alpha: .42)),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   padding:

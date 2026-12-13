@@ -1,5 +1,5 @@
 import 'package:crypto_buddy/models/settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AccentColorList extends StatefulWidget {
@@ -25,18 +25,18 @@ class _AccentColorListState extends State<AccentColorList> {
           Color accentColor;
           switch (accentColors[index]) {
             case 'Blue':
-              accentColor = Colors.blue.withRed(10).withOpacity(.42);
+              accentColor = Colors.blue.withRed(10).withValues(alpha: .42);
               break;
             case 'Red':
-              accentColor = Colors.red.shade400.withOpacity(.42);
+              accentColor = Colors.red.shade400.withValues(alpha: .42);
               break;
             case 'Green':
-              accentColor = Colors.lime.withOpacity(.42);
+              accentColor = Colors.lime.withValues(alpha: .42);
               break;
             case 'Grey':
-              accentColor = Colors.grey.withOpacity(.42);
+              accentColor = Colors.grey.withValues(alpha: .42);
             default:
-              accentColor = Colors.blue.withRed(10).withOpacity(.42);
+              accentColor = Colors.blue.withRed(10).withValues(alpha: .42);
               break;
           }
 

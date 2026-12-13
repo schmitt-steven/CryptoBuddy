@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Settings with ChangeNotifier {
@@ -28,7 +28,7 @@ class Settings with ChangeNotifier {
     currency = value;
     notifyListeners();
   }
-  
+
   void setCurrencyUnit(String value) {
     currencyUnit = value;
     notifyListeners();

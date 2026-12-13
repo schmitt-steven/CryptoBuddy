@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SortingButton extends StatefulWidget {
   final VoidCallback onTap;
@@ -30,10 +30,11 @@ class SortingButtonState extends State<SortingButton> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     Color containerColor = widget.isActive
-        ? theme.cardColor.withOpacity(0.5) // active color
+        ? theme.cardColor.withValues(alpha: 0.5) // active color
         : theme.cardColor; // default color
     if (_isHovering) {
-      containerColor = theme.highlightColor.withOpacity(0.3); // Hover color
+      containerColor =
+          theme.highlightColor.withValues(alpha: 0.3); // Hover color
     }
 
     return GestureDetector(
