@@ -28,12 +28,32 @@ class _CoinListingPageState extends State<CoinListingPage> {
     initializeData();
   }
 
-  void initializeData() async {
+  void initializeData() {
+    controller = CoinListingController(
+        apiService: Provider.of<CoingeckoApiService>(context, listen: false),
+        currency: Provider.of<Settings>(context, listen: false).currency);
+    publishCoinData();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Re-fetch the coin data when the currency is changed in the settings
+    final String currency = Provider.of<Settings>(context).currency;
+    if (currency != controller.currency) {
+      controller.changeCurrency(currency);
+      publishCoinData();
+    }
+  }
+
+  /// Shares the controller's current coin data with the rest of the app
+  /// (e.g. the portfolio), once it has loaded.
+  Future<void> publishCoinData() async {
+    final Future<List<Market>> request = controller.coinData;
     try {
-      controller = CoinListingController(
-          apiService: CoingeckoApiService(), context: context);
-      List<Market> coinData = await controller.coinData;
-      if (mounted) {
+      List<Market> coinData = await request;
+      // Skip if a newer request (e.g. another currency change) was started
+      if (mounted && identical(request, controller.coinData)) {
         Provider.of<CoinDataProvider>(context, listen: false).coinData =
             coinData;
       }
@@ -177,10 +197,7 @@ class _CoinListingPageState extends State<CoinListingPage> {
                         setState(() {
                           controller.lastClickedSortingButton = null;
                         });
-                        if (context.mounted) {
-                          Provider.of<CoinDataProvider>(context, listen: false)
-                              .coinData = await controller.coinData;
-                        }
+                        await publishCoinData();
                       }
                     }
                     if (!reloaded && context.mounted) {

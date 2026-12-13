@@ -66,6 +66,18 @@ class Portfolio extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Converts the invested and sold amounts to a new currency, e.g. after the
+  /// currency was changed in the settings. [factor] is the exchange rate from
+  /// the old to the new currency.
+  Future<void> convertCurrency(double factor) async {
+    _investment *= factor;
+    _sales *= factor;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('investment', _investment);
+    await prefs.setDouble('sales', _sales);
+    notifyListeners();
+  }
+
   CryptoAsset? getAsset(Market coin) {
     try {
       return assets.firstWhere(

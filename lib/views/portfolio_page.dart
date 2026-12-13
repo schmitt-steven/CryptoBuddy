@@ -1,4 +1,3 @@
-import 'package:crypto_buddy/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -22,8 +21,6 @@ class _PortfolioPageState extends State<PortfolioPage> {
     final theme = Theme.of(context);
     final portfolio = Provider.of<Portfolio>(context);
     final String currencyUnit = Provider.of<Settings>(context).currencyUnit;
-    final coins = Provider.of<CoinDataProvider>(context).coinData;
-    portfolio.buildPortfolio(coins);
     double availableHeight = MediaQuery.of(context).size.height * 0.35;
     double buttonHeight = (availableHeight - (8 * 2)) / 4;
     double buttonWidth = MediaQuery.of(context).size.width / 3;

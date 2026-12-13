@@ -1,5 +1,6 @@
 import 'package:coingecko_api/data/exchange_rate.dart';
 import 'package:coingecko_api/data/market.dart';
+import 'package:crypto_buddy/utils/coingecko_api.dart';
 import 'package:crypto_buddy/utils/theme_data.dart';
 import 'package:crypto_buddy/views/coin_listing_page.dart';
 import 'package:crypto_buddy/views/portfolio_page.dart';
@@ -29,10 +30,16 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (context) => CoinDataProvider(),
         ),
-        ChangeNotifierProvider(
-          create: (context) => Portfolio(
-            assets: [],
-          ),
+        // Provided so tests can swap in a mock API
+        Provider<CoingeckoApiService>(
+          create: (context) => CoingeckoApiService(),
+        ),
+        ChangeNotifierProxyProvider<CoinDataProvider, Portfolio>(
+          create: (context) => Portfolio(assets: []),
+          update: (context, coinDataProvider, portfolio) {
+            portfolio!.buildPortfolio(coinDataProvider.coinData);
+            return portfolio;
+          },
         ),
       ],
       child: const CryptoBuddy(),

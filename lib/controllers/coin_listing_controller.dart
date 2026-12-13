@@ -3,14 +3,11 @@ import 'dart:async';
 import 'package:coingecko_api/data/market.dart';
 import 'package:crypto_buddy/utils/sorting_metrics.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
-import '../models/settings.dart';
 import '../utils/coingecko_api.dart';
 import '../utils/favorites.dart';
 
 class CoinListingController {
-  static bool isCoinDataLoaded = false;
   final CoingeckoApiService apiService;
   late Future<List<Market>> coinData;
   late DateTime lastRefreshTime;
@@ -26,19 +23,21 @@ class CoinListingController {
   Color refreshButtonColor = Colors.grey.shade800;
   bool isLoaded = false;
   bool showFavoredCoins = false;
-  BuildContext? context;
+  String currency;
 
-  CoinListingController({required this.apiService, this.context}) {
-    if (!isCoinDataLoaded) {
-      context == null
-          ? coinData = apiService.getCoins(currency: 'usd')
-          : coinData = apiService.getCoins(
-              currency:
-                  Provider.of<Settings>(context!, listen: false).currency);
-      lastRefreshTime = DateTime.now();
-      refreshWaitTime = 60;
-      isCoinDataLoaded = true;
-    }
+  CoinListingController({required this.apiService, this.currency = 'usd'}) {
+    coinData = apiService.getCoins(currency: currency);
+    lastRefreshTime = DateTime.now();
+    refreshWaitTime = 60;
+  }
+
+  /// Fetches the coin data in [newCurrency] right away, ignoring the 60-second
+  /// refresh limit, since the old data is in the wrong currency.
+  void changeCurrency(String newCurrency) {
+    currency = newCurrency;
+    coinData = apiService.getCoins(currency: currency);
+    lastRefreshTime = DateTime.now();
+    lastClickedSortingButton = null;
   }
 
   Future<bool> reloadData() async {
@@ -47,7 +46,7 @@ class CoinListingController {
         timeOfRefresh.difference(lastRefreshTime).inSeconds;
 
     if (timeDifference > 60) {
-      coinData = apiService.getCoins(currency: 'usd');
+      coinData = apiService.getCoins(currency: currency);
       lastRefreshTime = timeOfRefresh;
       return true;
     } else {
@@ -109,8 +108,6 @@ class CoinListingController {
           compareA = a.priceChangePercentage1yInCurrency;
           compareB = b.priceChangePercentage1yInCurrency;
           break;
-        default:
-          throw Exception('Invalid metric: $metric');
       }
 
       if (compareA == null || compareB == null) {

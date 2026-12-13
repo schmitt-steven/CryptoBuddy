@@ -3,7 +3,9 @@ import 'package:crypto_buddy/main.dart';
 import 'package:crypto_buddy/models/crypto_asset.dart';
 import 'package:crypto_buddy/models/portfolio.dart';
 import 'package:crypto_buddy/models/settings.dart';
+import 'package:crypto_buddy/utils/coingecko_api.dart';
 import 'package:crypto_buddy/views/coin_listing_page.dart';
+import 'package:crypto_buddy/views/currency_setting_page.dart';
 import 'package:crypto_buddy/views/manage_holdings_page.dart';
 import 'package:crypto_buddy/views/portfolio_page.dart';
 import 'package:crypto_buddy/views/settings_page.dart';
@@ -15,6 +17,8 @@ import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'mock_api_service.dart';
 
 void main() {
   SharedPreferences.setMockInitialValues({});
@@ -29,6 +33,7 @@ void main() {
               create: (_) => CoinDataProvider()),
           ChangeNotifierProvider<Portfolio>(
               create: (_) => Portfolio(assets: [])),
+          Provider<CoingeckoApiService>(create: (_) => MockApi()),
         ],
         child: const CryptoBuddy(),
       ),
@@ -37,6 +42,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1000));
 
     expect(find.byType(CoinListingPage), findsOneWidget);
+    // Coin rows are keyed by coin id; 'stellar' only exists in the mock data
+    expect(find.byKey(const ValueKey('stellar')), findsOneWidget);
     final Finder portfolioIconFinder = find.byWidgetPredicate(
       (Widget widget) => widget is GButton && widget.text == 'Portfolio',
     );
@@ -68,7 +75,9 @@ void main() {
     final Finder searchFieldFinder = find.byType(TextField);
     await tester.enterText(searchFieldFinder, 'Bitcoin');
     await tester.pump(const Duration(milliseconds: 1000));
-    expect(find.text('Bitcoin'), findsWidgets);
+    expect(find.byKey(const ValueKey('bitcoin')), findsOneWidget);
+    expect(find.byKey(const ValueKey('ethereum')), findsNothing);
+    expect(find.byKey(const ValueKey('stellar')), findsNothing);
 
     await tester.enterText(searchFieldFinder, '');
     await tester.pump(const Duration(milliseconds: 1000));
@@ -76,7 +85,8 @@ void main() {
     await tester.enterText(searchFieldFinder, 'Ethereum');
     await tester.pump(const Duration(milliseconds: 1000));
     await tester.pump(const Duration(milliseconds: 1000));
-    expect(find.text('Ethereum'), findsWidgets);
+    expect(find.byKey(const ValueKey('ethereum')), findsOneWidget);
+    expect(find.byKey(const ValueKey('bitcoin')), findsNothing);
   });
   // custom input field
   // manage holdings page
@@ -93,34 +103,48 @@ void main() {
     quantity: 1.0,
   );
 
-  Portfolio testPortfolio = Portfolio(assets: [testAsset]);
+  // Separate portfolios per test
+  final Portfolio holdingsPortfolio = Portfolio(assets: [testAsset]);
 
   testWidgets('Test ManageHoldingsPage', (WidgetTester tester) async {
+    final coinDataProvider = CoinDataProvider()..coinData = [testAsset.coin];
     await tester.pumpWidget(
       MultiProvider(
         providers: [
-          ChangeNotifierProvider<Portfolio>(create: (_) => testPortfolio),
+          ChangeNotifierProvider<Portfolio>(create: (_) => holdingsPortfolio),
+          ChangeNotifierProvider<Settings>(create: (_) => Settings()),
+          ChangeNotifierProvider<CoinDataProvider>.value(
+              value: coinDataProvider),
         ],
         child: MaterialApp(
           home: ManageHoldingsPage(
             asset: testAsset,
-            portfolio: testPortfolio,
+            portfolio: holdingsPortfolio,
           ),
         ),
       ),
     );
     expect(find.text('Manage Your BTC Holdings'), findsOneWidget);
 
-    final Finder manageButtonFinder = find.text('Add to Portfolio');
-    await tester.tap(manageButtonFinder);
+    // Submitting without an amount shows an error and changes nothing
+    await tester.tap(find.text('Add to Portfolio'));
     await tester.pumpAndSettle();
-    final Finder buttonFiveFinder = find.text('5');
-    await tester.tap(buttonFiveFinder, warnIfMissed: false);
+    expect(find.text('Please enter a number first!'), findsOneWidget);
+    expect(holdingsPortfolio.getAsset(testAsset.coin)?.quantity, equals(1.0));
+    await tester.tap(find.text('OK Buddy'));
+    await tester.pumpAndSettle();
+
+    // Add 5000 worth of BTC at a price of 40000 -> 0.125 BTC
+    for (final digit in ['5', '0', '0', '0']) {
+      await tester.tap(find.text(digit));
+    }
     await tester.pump();
-    final Finder submitButtonFinder = find.text('Add to Portfolio');
-    await tester.tap(submitButtonFinder);
-    await tester.pumpAndSettle(); // Wait for any resulting actions to settle
-    expect(find.byType(PopupMessage), findsOneWidget);
+    await tester.tap(find.text('Add to Portfolio'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Added'), findsOneWidget);
+    expect(find.textContaining('worth \$5,000.00'), findsOneWidget);
+    expect(holdingsPortfolio.getAsset(testAsset.coin)?.quantity, equals(1.125));
   });
 
   final testCoin = Market.fromJson({
@@ -129,21 +153,23 @@ void main() {
     'name': 'Bitcoin',
     'current_price': 40000.0,
   });
-  testPortfolio = Portfolio(assets: [], investment: 0);
+  final Portfolio inputFieldPortfolio = Portfolio(assets: [], investment: 0);
   String input = '';
-  bool mode = true;
 
   testWidgets('Test CustomInputField', (WidgetTester tester) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider<Portfolio>.value(
-        value: testPortfolio,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<Portfolio>.value(value: inputFieldPortfolio),
+          ChangeNotifierProvider<Settings>(create: (_) => Settings()),
+        ],
         child: MaterialApp(
           home: Scaffold(
             body: CustomInputField(
               onValueChange: (value) {
                 input = value;
               },
-              isAdding: mode,
+              isAdding: true,
               maxDollarAmount: 50000,
               coin: testCoin,
             ),
@@ -179,5 +205,76 @@ void main() {
     expect(input, '');
     await tester.tap(find.text('1'));
     await tester.pumpAndSettle();
+    expect(input, '1');
+  });
+
+  testWidgets(
+      'Currency change is applied when leaving the page: re-fetches coins '
+      'and converts the portfolio', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(
+        {'investment': 1000.0, 'sales': 200.0});
+    final api = MockApi();
+    final settings = Settings(currency: 'usd', currencyUnit: '\$');
+    final portfolio = Portfolio(assets: [], investment: 1000, sales: 200);
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<Settings>.value(value: settings),
+          ChangeNotifierProvider<CoinDataProvider>(
+              create: (_) => CoinDataProvider()),
+          ChangeNotifierProvider<Portfolio>.value(value: portfolio),
+          Provider<CoingeckoApiService>.value(value: api),
+        ],
+        child: const CryptoBuddy(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    expect(api.requestedCurrencies, ['usd']);
+
+    await tester.tap(find.byWidgetPredicate(
+      (Widget widget) => widget is GButton && widget.text == 'Settings',
+    ));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Currency'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    // Only regular currencies, pinned ones (USD before EUR) first
+    expect(find.byType(SetCurrency), findsOneWidget);
+    expect(find.text('Euro (€)'), findsOneWidget);
+    expect(find.text('US Dollar (\$)'), findsOneWidget);
+    expect(find.text('Bitcoin (BTC)'), findsNothing);
+    expect(find.text('Gold (XAU)'), findsNothing);
+    expect(tester.getTopLeft(find.text('US Dollar (\$)')).dy,
+        lessThan(tester.getTopLeft(find.text('Euro (€)')).dy));
+
+    // Selecting only marks the currency, nothing applies yet
+    await tester.tap(find.text('Euro (€)'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(
+        find.descendant(
+            of: find.byKey(const ValueKey('currency_eur')),
+            matching: find.byIcon(Icons.check)),
+        findsOneWidget);
+    await tester.tap(find.text('US Dollar (\$)'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Euro (€)'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(settings.currency, 'usd');
+    expect(portfolio.investment, 1000);
+    expect(api.requestedCurrencies, ['usd']);
+
+    // Leaving the page applies the last choice
+    await tester.pageBack();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(settings.currency, 'eur');
+    expect(settings.currencyUnit, '€');
+    // 1 BTC = 50000 USD = 45000 EUR, so USD to EUR is factor of 0.9
+    expect(portfolio.investment, closeTo(900, 1e-9));
+    expect(portfolio.sales, closeTo(180, 1e-9));
+    // The coin listing page fetched the coins again, but now in EUR
+    expect(api.requestedCurrencies, ['usd', 'eur']);
   });
 }

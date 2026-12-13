@@ -13,7 +13,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
 
-import '../controllers/coin_listing_controller.dart';
 import '../utils/format_number.dart';
 import 'manage_holdings_page.dart';
 
@@ -27,21 +26,22 @@ class CoinInfoPage extends StatefulWidget {
 }
 
 class _CoinInfoPageState extends State<CoinInfoPage> {
-  late final CoinListingController controller;
+  late final CoingeckoApiService apiService;
   Market get coin => widget.coin;
   late Future<Map<String, List<MarketChartData>>> _sparkLineData;
   late Map<String, List<MarketChartData>> chartData;
   late double activePriceChange;
   String activeChartRange = 'lastWeek';
   bool isFavorite = false;
+  late final String currency;
 
   @override
   void initState() {
     super.initState();
-    controller = CoinListingController(
-        apiService: CoingeckoApiService(), context: context);
-    _sparkLineData =
-        controller.apiService.getLastWeekToLastDayData(coinId: coin.id);
+    apiService = Provider.of<CoingeckoApiService>(context, listen: false);
+    currency = Provider.of<Settings>(context, listen: false).currency;
+    _sparkLineData = apiService.getLastWeekToLastDayData(
+        coinId: coin.id, currency: currency);
     activePriceChange = coin.priceChangePercentage7dInCurrency ?? 0;
     _checkIfFavorite();
   }
@@ -53,18 +53,19 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
 
   void getChartData(String chartRange) async {
     Map<String, List<MarketChartData>> data = await _sparkLineData;
-    bool containsChartRange = data.containsKey(chartRange);
+    bool containsChartRange = data[chartRange]?.isNotEmpty ?? false;
     if (!containsChartRange) {
       if (chartRange == 'lastHour') {
-        Map<String, List<MarketChartData>> newData =
-            await controller.apiService.getLastHourData(coinId: coin.id);
+        Map<String, List<MarketChartData>> newData = await apiService
+            .getLastHourData(coinId: coin.id, currency: currency);
         data.addAll(newData);
       } else {
-        Map<String, List<MarketChartData>> newData = await controller.apiService
-            .getLastYearToLastMonthData(coinId: coin.id);
+        Map<String, List<MarketChartData>> newData = await apiService
+            .getLastYearToLastMonthData(coinId: coin.id, currency: currency);
         data.addAll(newData);
       }
     }
+    if (!mounted) return;
     setState(() {
       _sparkLineData = Future.value(data);
       activeChartRange = chartRange;
@@ -82,6 +83,7 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
 
   void _checkIfFavorite() async {
     isFavorite = await FavoritesService.isFavorite(widget.coin);
+    if (!mounted) return;
     setState(() {});
   }
 

@@ -5,8 +5,6 @@ import 'package:crypto_buddy/views/currency_setting_page.dart';
 import 'package:crypto_buddy/widgets/popup_message.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
-import '../widgets/currency_list.dart';
 import '../widgets/gradient_app_bar.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -43,6 +41,47 @@ class _SettingsPageState extends State<SettingsPage> {
               Padding(
                 padding: const EdgeInsets.only(
                     top: 20, left: 10, right: 10, bottom: 10),
+                child: InkWell(
+                  hoverColor: highlight.withValues(alpha: .2),
+                  focusColor: highlight.withValues(alpha: .3),
+                  highlightColor: highlight.withValues(alpha: .5),
+                  borderRadius: BorderRadius.circular(20),
+                  enableFeedback: true,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const SetCurrency()),
+                    );
+                  },
+                  child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 25, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: theme.cardColor.withValues(alpha: .6),
+                        border: Border.all(
+                            color: highlight.withValues(
+                                alpha: .42)), // color: Colors.grey.shade400
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Currency',
+                              style: TextStyle(
+                                  fontSize: 16, color: theme.primaryColor)),
+                          Text(settings.currency.toUpperCase(),
+                              style: TextStyle(
+                                  color: theme.primaryColor,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400))
+                        ],
+                      )),
+                ),
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 child: InkWell(
                   hoverColor: Colors.transparent,
                   focusColor: Colors.transparent,
@@ -161,47 +200,6 @@ class _SettingsPageState extends State<SettingsPage> {
                           Text('Reset Portfolio',
                               style: TextStyle(
                                   fontSize: 16, color: theme.primaryColor)),
-                        ],
-                      )),
-                ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                child: InkWell(
-                  hoverColor: highlight.withValues(alpha: .2),
-                  focusColor: highlight.withValues(alpha: .3),
-                  highlightColor: highlight.withValues(alpha: .5),
-                  borderRadius: BorderRadius.circular(20),
-                  enableFeedback: true,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const SetCurrency()),
-                    );
-                  },
-                  child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 25, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: theme.cardColor.withValues(alpha: .6),
-                        border: Border.all(
-                            color: highlight.withValues(
-                                alpha: .42)), // color: Colors.grey.shade400
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Currency',
-                              style: TextStyle(
-                                  fontSize: 16, color: theme.primaryColor)),
-                          Text(settings.currency.toUpperCase(),
-                              style: TextStyle(
-                                  color: theme.primaryColor,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w400))
                         ],
                       )),
                 ),
