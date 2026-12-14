@@ -159,8 +159,7 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            Text(
-                                '${coin.name}(${coin.symbol.toUpperCase()})'),
+                            Text('${coin.name}(${coin.symbol.toUpperCase()})'),
                           ],
                         ),
                       ),

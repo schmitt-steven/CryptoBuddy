@@ -66,7 +66,8 @@ class CoinListingController {
             .toList();
   }
 
-  Future<List<Market>> get favoredCoins => _favoredCoins ??= _loadFavoredCoins();
+  Future<List<Market>> get favoredCoins =>
+      _favoredCoins ??= _loadFavoredCoins();
 
   Future<List<Market>> _loadFavoredCoins() async {
     List<String> favoredIds = await FavoritesService.getFavorites();
