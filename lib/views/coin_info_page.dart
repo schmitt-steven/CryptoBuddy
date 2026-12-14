@@ -126,8 +126,43 @@ class _CoinInfoPageState extends State<CoinInfoPage> {
                     child: Center(
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child:
-                            Text('${coin.name}(${coin.symbol.toUpperCase()})'),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              width: 28,
+                              height: 28,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(14.0),
+                                child: Image.network(
+                                  coin.image ??
+                                      'https://purepng.com/public/uploads/large/purepng.com-gold-coingoldatomic-number-79chemical-elementgroup-11-elementaurumgold-dustprecious-metalgold-coins-1701528977728s2dcq.png',
+                                  loadingBuilder: (BuildContext context,
+                                      Widget child,
+                                      ImageChunkEvent? loadingProgress) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    } else {
+                                      return Center(
+                                        child: CircularProgressIndicator(
+                                          color: theme.highlightColor,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  // Fallback when offline or the logo can't load
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Icon(Icons.monetization_on,
+                                          color: theme.highlightColor,
+                                          size: 28),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                                '${coin.name}(${coin.symbol.toUpperCase()})'),
+                          ],
+                        ),
                       ),
                     ),
                   ),
