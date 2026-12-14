@@ -22,6 +22,7 @@ class CoinListingController {
   bool isSortingBarVisible = false;
   Color refreshButtonColor = Colors.grey.shade800;
   bool isLoaded = false;
+  Future<List<Market>>? _favoredCoins;
   bool showFavoredCoins = false;
   String currency;
 
@@ -31,11 +32,10 @@ class CoinListingController {
     refreshWaitTime = 60;
   }
 
-  /// Fetches the coin data in [newCurrency] right away, ignoring the 60-second
-  /// refresh limit, since the old data is in the wrong currency.
   void changeCurrency(String newCurrency) {
     currency = newCurrency;
     coinData = apiService.getCoins(currency: currency);
+    invalidateFavoredCoins();
     lastRefreshTime = DateTime.now();
     lastClickedSortingButton = null;
   }
@@ -47,6 +47,7 @@ class CoinListingController {
 
     if (timeDifference > 60) {
       coinData = apiService.getCoins(currency: currency);
+      invalidateFavoredCoins();
       lastRefreshTime = timeOfRefresh;
       return true;
     } else {
@@ -65,11 +66,15 @@ class CoinListingController {
             .toList();
   }
 
-  Future<List<Market>> getFavoredCoins() async {
+  Future<List<Market>> get favoredCoins => _favoredCoins ??= _loadFavoredCoins();
+
+  Future<List<Market>> _loadFavoredCoins() async {
     List<String> favoredIds = await FavoritesService.getFavorites();
     return coinData.then((value) =>
         value.where((coin) => favoredIds.contains(coin.id)).toList());
   }
+
+  void invalidateFavoredCoins() => this._favoredCoins = null;
 
   void sortCoins(List<Market> coinData, SortingMetric metric, bool ascending) {
     coinData.sort((a, b) {

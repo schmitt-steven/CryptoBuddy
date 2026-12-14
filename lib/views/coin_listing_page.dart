@@ -20,13 +20,26 @@ class CoinListingPage extends StatefulWidget {
   State<CoinListingPage> createState() => _CoinListingPageState();
 }
 
-class _CoinListingPageState extends State<CoinListingPage> {
+class _CoinListingPageState extends State<CoinListingPage>
+    with SingleTickerProviderStateMixin {
   late CoinListingController controller;
+
+  /// Spins the refresh button once after a successful refresh
+  late final AnimationController refreshSpin = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 600),
+  );
 
   @override
   void initState() {
     super.initState();
     initializeData();
+  }
+
+  @override
+  void dispose() {
+    refreshSpin.dispose();
+    super.dispose();
   }
 
   void initializeData() {
@@ -68,7 +81,9 @@ class _CoinListingPageState extends State<CoinListingPage> {
         builder: (context) => CoinInfoPage(coin: coin),
       ),
     ).then((_) {
-      setState(() {});
+      setState(() {
+        controller.invalidateFavoredCoins();
+      });
     });
   }
 
@@ -193,15 +208,25 @@ class _CoinListingPageState extends State<CoinListingPage> {
                 child: IconButton(
                   visualDensity: const VisualDensity(horizontal: -4),
                   padding: const EdgeInsets.symmetric(horizontal: 6),
-                  icon: Icon(
-                    LineIcons.syncIcon,
-                    color: theme.primaryColor,
+                  icon: AnimatedBuilder(
+                    animation: refreshSpin,
+                    builder: (context, child) => RotationTransition(
+                      turns: CurvedAnimation(
+                          parent: refreshSpin, curve: Curves.easeInOut),
+                      child: Icon(
+                        LineIcons.syncIcon,
+                        color: refreshSpin.isAnimating
+                            ? theme.highlightColor
+                            : theme.primaryColor,
+                      ),
+                    ),
                   ),
                   onPressed: () async {
                     bool reloaded = false;
                     if (mounted) {
                       reloaded = await controller.reloadData();
                       if (reloaded) {
+                        refreshSpin.forward(from: 0);
                         setState(() {
                           controller.lastClickedSortingButton = null;
                         });
@@ -239,10 +264,11 @@ class _CoinListingPageState extends State<CoinListingPage> {
           Expanded(
             child: FutureBuilder(
               future: controller.showFavoredCoins
-                  ? controller.getFavoredCoins()
+                  ? controller.favoredCoins
                   : controller.coinData,
               builder: (BuildContext context, AsyncSnapshot snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
+                if (snapshot.connectionState == ConnectionState.waiting &&
+                    !snapshot.hasData) {
                   return const Center(
                     child: SizedBox(
                         height: 100,
