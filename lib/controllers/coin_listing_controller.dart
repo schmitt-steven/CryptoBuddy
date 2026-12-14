@@ -75,7 +75,7 @@ class CoinListingController {
         value.where((coin) => favoredIds.contains(coin.id)).toList());
   }
 
-  void invalidateFavoredCoins() => this._favoredCoins = null;
+  void invalidateFavoredCoins() => _favoredCoins = null;
 
   void sortCoins(List<Market> coinData, SortingMetric metric, bool ascending) {
     coinData.sort((a, b) {
